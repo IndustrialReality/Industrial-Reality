@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "version": "0.34.9",
+      "modules": [
+        "thermal",
+        "fluids"
+      ],
+      "de": "Platten- und Rohrbündelwärmetauscher übertragen Wärme zuverlässiger. Der Heizkreislauf wurde vor und nach dem Neuladen der Welt geprüft.",
+      "en": "Plate and shell-and-tube exchangers transfer heat more reliably. We tested the heating circuit before and after reloading the world."
+    },
+    {
+      "version": "0.34.0",
+      "modules": [
+        "metallurgy"
+      ],
+      "de": "Kokerei und Hochofen bilden die Grundlage für die Stahlproduktion.",
+      "en": "The coke oven and blast furnace lay the groundwork for steel production."
+    }
+  ],
+  "road": [
+    {
+      "de": "Rohre und Wärme",
+      "en": "Pipes and heat",
+      "stage": 2
+    },
+    {
+      "de": "Stahl und Walzwerk",
+      "en": "Steel and rolling mills",
+      "stage": 1
+    },
+    {
+      "de": "Öffentliche Testversion",
+      "en": "Public test build",
+      "stage": 0
+    }
+  ]
+}
