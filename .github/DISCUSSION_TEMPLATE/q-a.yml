@@ -1,0 +1,17 @@
+title: "[Hilfe / Help] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "Deutsch oder Englisch · German or English. Keine privaten Daten teilen. Do not share private information."
+  - type: "textarea"
+    id: "topic"
+    attributes:
+      label: "Wobei brauchst du Hilfe? / What do you need help with?"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "details"
+    attributes:
+      label: "Was hast du schon versucht? / What have you tried?"
+    validations:
+      required: false

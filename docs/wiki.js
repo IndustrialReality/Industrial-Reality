@@ -1,35 +1,74 @@
-const chapters=[
-['mining',['Bergbau','Vom Stollen zum Erzlager','Plane für jede Abbaustelle einen Weg zum ersten Lager. Von dort aus kann die Aufbereitung Material entnehmen, während du im Stollen weiterarbeitest.','Verfolge eine einzelne Erzlieferung. Kommt sie im Lager an, aber nicht am Brecher, liegt der Engpass auf dem zweiten Teil der Strecke.'],['Mining','From the mine to ore storage','Plan a route from each mining area to a first stockpile. Processing can draw from it while you keep working underground.','Follow one delivery. If it reaches storage but never arrives at the crusher, check the second leg of the route.']],
-['processing',['Aufbereitung','Erz für den Ofen vorbereiten','Der Backenbrecher zerkleinert das Erz. Plane neben der Versorgung mit Rohmaterial auch genügend Platz für den Abtransport des gebrochenen Materials ein.','Prüfe zuerst den Ausgang. Wenn das nächste Lager voll ist, hilft ein zweiter Brecher nicht weiter.'],['Processing','Prepare ore for the furnace','A jaw crusher breaks down the ore. Leave room both for incoming raw material and for removing the crushed output.','Check the output first. Adding a second crusher will not help if the next storage unit is full.']],
-['thermal',['Wärme','Zwei Kreisläufe, ein Wärmetauscher','Ein Wärmetauscher überträgt Energie zwischen zwei getrennten Kreisläufen. Die Flüssigkeiten bleiben auf ihrer jeweiligen Seite. Vergleiche Ein- und Austrittstemperatur auf beiden Seiten.','Bleibt die kalte Seite kalt? Prüfe, ob beide Kreise durchströmt werden und ob die Anschlüsse für Ein- und Ausgang stimmen.'],['Heat','Two circuits, one heat exchanger','A heat exchanger moves energy between two separate circuits. The fluids stay on their respective sides. Compare inlet and outlet temperatures on both sides.','If the cold side stays cold, check that fluid flows through both circuits and that the inlet and outlet connections are correct.']],
-['fluids',['Rohrleitungen','Ventile und Durchfluss','Ein Absperrventil trennt einen Leitungsabschnitt vom restlichen Netz. Am Mischventil kommen warme und kalte Flüssigkeit zusammen, um die Zieltemperatur zu erreichen.','Bei blockiertem Durchfluss die Strecke vom Tank bis zum Verbraucher prüfen. Im internen Stand 0.34.9 kannst du beim Schleichen mit dem Schraubenschlüssel per Rechtsklick Rohrseiten öffnen oder sperren.'],['Pipes','Valves and flow','A shutoff valve isolates part of a pipe network. A mixing valve combines hot and cold fluid to reach a target temperature.','Trace a blockage from the tank to the consumer. In internal build 0.34.9, sneak and right-click with the wrench to open or block individual pipe connections.']],
-['metallurgy',['Metallurgie','Koks, Heißwind und Roheisen','Die Kokerei liefert Koks, der Winderhitzer erwärmt die Luft für den Hochofen. Erz, Koks und Heißwind müssen zusammenkommen, bevor du Roheisen weiterverarbeiten kannst.','Ist genug Erz vorhanden, prüfe als Nächstes Koks und Heißwind. Plane für den Abstich einen freien Weg zur Weiterverarbeitung ein.'],['Metallurgy','Coke, hot blast and iron','The coke oven supplies coke. The hot blast stove heats air for the blast furnace. Ore, coke and hot air come together to produce iron for further processing.','If ore is plentiful, check coke and the hot air supply next. Leave a clear route from the tapping point to the next stage.']],
-['logistics',['Logistik','Was tun, wenn das Band steht?','Ein Zwischenlager gleicht kurze Pausen zwischen zwei Maschinen aus. Produziert die erste Maschine dauerhaft schneller als die zweite, wird auch ein großes Lager irgendwann voll.','Beginne am Ziel und gehe rückwärts. Schaffe Platz im Lager und beobachte, welcher Abschnitt zuerst wieder anläuft. So grenzt du den Stau ein.'],['Logistics','Why has the conveyor stopped?','A buffer absorbs short pauses between machines. If the first machine consistently outpaces the second, even a large buffer eventually fills up.','Start at the destination and work backwards. Free some storage space and watch which section starts moving first to locate the bottleneck.']]
-];
 const el=id=>document.getElementById(id), modal=el('entry'), search=el('search');
-let en=new URLSearchParams(location.search).get('lang')==='en',current=0;
+const repo='https://github.com/IndustrialReality/Industrial-Reality';
+const groups=[
+ ['Alle','All',[]],
+ ['Produktion','Production',['mining','processing','thermal','fluids','metallurgy','logistics']],
+ ['Einstieg','Getting started',['core','guide','recipes','inventory','survival','tools']],
+ ['Welt','World',['worldgen','nature','resources','structures','loot','chunks']],
+ ['Werksbau','Factory',['construction','mechanics','storage']],
+ ['Fortschritt','Progress',['quests','research','achievements','teams']],
+ ['System','System',['administration','insight','visuals','earlywindow','diagnostics']]
+];
+const rooms=[
+ ['q-a','Fragen & Hilfe','Questions & help','Hilfe beim Aufbau und Betrieb','Get help building and operating machinery'],
+ ['show-and-tell','Werkschau','Factory showcase','Zeige deine Anlagen und Baupläne','Share your layouts and blueprints'],
+ ['ideas','Ideen','Ideas','Schlage Maschinen und Verbesserungen vor','Propose machines and improvements'],
+ ['announcements','Neuigkeiten','News','Ankündigungen des Projektteams','Announcements from the project team'],
+ ['polls','Umfragen','Polls','Stimme über offene Fragen ab','Vote on open questions'],
+ ['general','Treffpunkt','General','Tausche Erfahrungen mit anderen aus','Compare notes with other players']
+];
+const params=new URLSearchParams(location.search);
+let en=params.get('lang')==='en',current=0,group=0;
 const nodes=[...document.querySelectorAll('[data-en]')];nodes.forEach(n=>n.dataset.de=n.textContent);
+const tr=(de,eng)=>en?eng:de;
+const picture=id=>'assets/'+id+(id==='diagnostics'?'.svg':'.png');
+const bug=()=>repo+'/issues/new?template=bug-'+tr('de','en')+'.yml';
+function address(id){
+ const u=new URL(location.href);u.searchParams.set('lang',tr('de','en'));
+ if(id){u.searchParams.set('module',id);u.hash='wiki'}else u.searchParams.delete('module');
+ history.replaceState(null,'',u)
+}
 function openChapter(i){
  current=i;const [pic,de,eng]=chapters[i],[name,topic,text,tip]=en?eng:de;
- el('body').innerHTML='<div class="kicker">Wiki / 0'+(i+1)+'</div><h2 id="title">'+name+'</h2><img src="assets/'+pic+'.png" alt=""><h3>'+topic+'</h3><p>'+text+'</p><strong>'+(en?'Field tip':'Praxistipp')+'</strong><p>'+tip+'</p>';
- el('next').textContent=chapters[(i+1)%chapters.length][en?2:1][0]+' →';
- if(!modal.open)modal.showModal();modal.scrollTop=0
+ el('body').innerHTML='<div class="kicker">Wiki / ir_'+pic+'</div><h2 id="title">'+name+'</h2><img src="'+picture(pic)+'" alt=""><h3>'+topic+'</h3><p>'+text+'</p><strong>'+tr('Praxistipp','Field tip')+'</strong><p>'+tip+'</p>';
+ const list=matches();const next=list[(list.indexOf(i)+1)%list.length];
+ el('next').hidden=list.length<2;
+ el('next').textContent=chapters[next][en?2:1][0]+' →';
+ el('next').onclick=()=>openChapter(next);
+ el('articleBug').textContent=tr('Fehler melden ↗','Report a bug ↗');
+ el('articleBug').href=bug()+'&title='+encodeURIComponent('[ir_'+pic+'] ');
+ if(!modal.open)modal.showModal();modal.scrollTop=0;address(pic)
+}
+function matches(){
+ const q=search.value.toLowerCase().trim();
+ return chapters.flatMap(([id,de,eng],i)=>(!group||groups[group][2].includes(id))&&['ir_'+id,...(en?eng:de)].join(' ').toLowerCase().includes(q)?[i]:[])
 }
 function cards(){
- const q=search.value.toLowerCase().trim();el('cards').replaceChildren();
- chapters.forEach(([pic,de,eng],i)=>{
- const data=en?eng:de;if(!data.join(' ').toLowerCase().includes(q))return;
- const b=document.createElement('button');b.innerHTML='<img loading="lazy" width="100" style="height:auto" alt="" src="assets/'+pic+'.png"><div><b>'+data[0]+'</b><span>'+data[1]+'</span></div><i aria-hidden="true">↗</i>';
+ const list=matches();el('cards').replaceChildren();
+ for(const i of list){
+ const [pic,de,eng]=chapters[i],data=en?eng:de;
+ const b=document.createElement('button');b.innerHTML='<img loading="lazy" width="100" style="height:auto;aspect-ratio:1" alt="" src="'+picture(pic)+'"><div><b>'+data[0]+'</b><span>'+data[1]+'</span></div><i aria-hidden="true">↗</i>';
  b.onclick=()=>openChapter(i);el('cards').append(b)
- });el('empty').hidden=!!el('cards').children.length
+ }
+ el('count').textContent=list.length+tr(' von ',' of ')+chapters.length+tr(' Modulen',' modules');
+ el('empty').hidden=!!list.length;
+ [...el('filters').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)))
 }
 function render(){
- document.documentElement.lang=en?'en':'de';nodes.forEach(n=>n.textContent=n.dataset[en?'en':'de']);
- el('lang').textContent=en?'DE':'EN';el('lang').ariaLabel=en?'Auf Deutsch wechseln':'Switch to English';
- el('close').ariaLabel=en?'Close':'Schließen';search.ariaLabel=search.placeholder=en?'Search the wiki':'Wiki durchsuchen';search.value='';cards()
+ document.documentElement.lang=tr('de','en');nodes.forEach(n=>n.textContent=n.dataset[en?'en':'de']);
+ el('lang').textContent=tr('EN','DE');el('lang').ariaLabel=tr('Switch to English','Auf Deutsch wechseln');
+ el('close').ariaLabel=tr('Schließen','Close');search.ariaLabel=search.placeholder=tr('Wiki durchsuchen','Search the wiki');search.value='';
+ el('filters').ariaLabel=tr('Modulgruppen','Module groups');el('filters').replaceChildren();
+ groups.forEach(([de,eng],i)=>{const b=document.createElement('button');b.textContent=tr(de,eng);b.onclick=()=>{group=i;cards()};el('filters').append(b)});
+ el('rooms').replaceChildren();for(const [slug,de,eng,info,explain] of rooms){
+ const a=document.createElement('a');a.href=repo+'/discussions/categories/'+slug;
+ a.innerHTML='<b>'+tr(de,eng)+'</b><span>'+tr(info,explain)+'</span>';el('rooms').append(a)}
+ el('report').href=bug();cards()
 }
-el('lang').onclick=()=>{en=!en;render()};search.oninput=cards;el('close').onclick=()=>modal.close();el('next').onclick=()=>openChapter((current+1)%chapters.length);
-modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};render()
+el('lang').onclick=()=>{en=!en;render();address()};search.oninput=cards;el('close').onclick=()=>modal.close();
+modal.onclose=()=>address();
+modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};render();
+const entryIndex=chapters.findIndex(([id])=>id===params.get('module'));if(entryIndex>=0)openChapter(entryIndex);
 function fitTitle(){
  const title=document.querySelector('h1'),range=document.createRange();range.selectNodeContents(title.firstChild);
  const width=range.getBoundingClientRect().width,available=title.clientWidth*(innerWidth<=760?1:.49);

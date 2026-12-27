@@ -1,0 +1,17 @@
+title: "[Austausch / General] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "Deutsch oder Englisch · German or English. Keine privaten Daten teilen. Do not share private information."
+  - type: "textarea"
+    id: "topic"
+    attributes:
+      label: "Worüber möchtest du sprechen? / What would you like to discuss?"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "details"
+    attributes:
+      label: "Was möchtest du von anderen erfahren? / What would you like to hear from others?"
+    validations:
+      required: false

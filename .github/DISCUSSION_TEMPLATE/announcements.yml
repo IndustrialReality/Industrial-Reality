@@ -1,0 +1,17 @@
+title: "[Neuigkeiten / News] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "Deutsch oder Englisch · German or English. Keine privaten Daten teilen. Do not share private information."
+  - type: "textarea"
+    id: "topic"
+    attributes:
+      label: "Was ändert sich? / What is changing?"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "details"
+    attributes:
+      label: "Für wen ist das wichtig? / Who is affected?"
+    validations:
+      required: false

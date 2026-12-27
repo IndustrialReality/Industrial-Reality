@@ -4,7 +4,7 @@
 
 **Minecraft Java Edition 1.21.1** &nbsp; · &nbsp; **NeoForge** &nbsp; · &nbsp; **Java 21**
 
-[Website & Wiki](https://industrialreality.github.io/Industrial-Reality/) · [English](https://industrialreality.github.io/Industrial-Reality/?lang=en) · [Community](https://github.com/IndustrialReality/Industrial-Reality/discussions)
+[Website & Wiki](https://industrialreality.github.io/Industrial-Reality/) · [English](https://industrialreality.github.io/Industrial-Reality/?lang=en) · [Fehler melden](https://industrialreality.github.io/Industrial-Reality/#bugs) · [Report a bug](https://industrialreality.github.io/Industrial-Reality/?lang=en#bugs) · [Community](https://github.com/IndustrialReality/Industrial-Reality/discussions)
 
 # From raw ore to a working steel mill
 

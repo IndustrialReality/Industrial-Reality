@@ -1,0 +1,17 @@
+title: "[Idee / Idea] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "Deutsch oder Englisch · German or English. Keine privaten Daten teilen. Do not share private information."
+  - type: "textarea"
+    id: "topic"
+    attributes:
+      label: "Welches Problem löst deine Idee? / What problem does your idea solve?"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "details"
+    attributes:
+      label: "Wie würde das im Spiel funktionieren? / How would it work in the game?"
+    validations:
+      required: false

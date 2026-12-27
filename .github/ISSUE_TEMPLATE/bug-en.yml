@@ -1,0 +1,106 @@
+name: "English · Report a bug"
+description: "Report a game, server or wiki problem."
+title: "[IR] "
+labels:
+  - "bug"
+  - "lang:en"
+body:
+  - type: "markdown"
+    attributes:
+      value: "**Public report.** Check existing reports first. Remove personal data, tokens, server addresses and local usernames. Do not upload saves, full logs or private source code."
+  - type: "dropdown"
+    id: "module"
+    attributes:
+      label: "Affected module"
+      options:
+        - "Unknown or multiple modules"
+        - "ir_achievements"
+        - "ir_administration"
+        - "ir_chunks"
+        - "ir_construction"
+        - "ir_core"
+        - "ir_diagnostics"
+        - "ir_earlywindow"
+        - "ir_fluids"
+        - "ir_guide"
+        - "ir_insight"
+        - "ir_inventory"
+        - "ir_logistics"
+        - "ir_loot"
+        - "ir_mechanics"
+        - "ir_metallurgy"
+        - "ir_mining"
+        - "ir_nature"
+        - "ir_processing"
+        - "ir_quests"
+        - "ir_recipes"
+        - "ir_research"
+        - "ir_resources"
+        - "ir_storage"
+        - "ir_structures"
+        - "ir_survival"
+        - "ir_teams"
+        - "ir_thermal"
+        - "ir_tools"
+        - "ir_visuals"
+        - "ir_worldgen"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "IR version or build"
+      placeholder: "0.34.9"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "environment"
+    attributes:
+      label: "Environment"
+      options:
+        - "Singleplayer"
+        - "Multiplayer"
+        - "Dedicated server"
+        - "Startup"
+        - "Website or wiki"
+    validations:
+      required: true
+  - type: "input"
+    id: "platform"
+    attributes:
+      label: "Minecraft, NeoForge, Java and operating system"
+      placeholder: "1.21.1 · 21.1.172 · Java 21 · Windows"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "steps"
+    attributes:
+      label: "Steps to reproduce"
+      placeholder: "1. …\n2. …\n3. …"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "expected"
+    attributes:
+      label: "Expected result"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "actual"
+    attributes:
+      label: "Actual result"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Redacted log excerpt or screenshot"
+    validations:
+      required: false
+  - type: "checkboxes"
+    id: "privacy"
+    attributes:
+      label: "Privacy"
+      options:
+        - label: "I have checked this report for private information."
+          required: true

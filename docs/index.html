@@ -10,7 +10,7 @@
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><b>IR</b> INDUSTRIAL REALITY</a>
-<nav><a href="#wiki">Wiki</a><a href="#updates" data-en="Development">Entwicklung</a><a href="#community">Community</a></nav>
+<nav><a href="#wiki">Wiki</a><a href="#updates" data-en="Development">Entwicklung</a><a href="#bugs" data-en="Bugs">Fehler</a><a href="#community">Community</a></nav>
 <button id="lang" aria-label="Switch to English">EN</button>
 </div></header>
 <main>
@@ -23,9 +23,9 @@
 <div class="strip"><div class="wrap"><span>MINECRAFT JAVA <b>1.21.1</b></span><span>NEOFORGE <b>21.1.172</b></span><span>JAVA <b>21</b></span></div></div>
 <section class="wrap block" id="wiki">
 <div class="kicker" data-en="01 / Field guide">01 / Werkshandbuch</div>
-<div class="heading"><h2 data-en="Inside the factory">Die Produktionskette</h2>
+<div class="heading"><h2 data-en="Module wiki">Modul-Wiki</h2>
 <label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Wiki durchsuchen" placeholder="Wiki durchsuchen"></label></div>
-<div id="cards"></div><p id="empty" hidden data-en="No matches. Try “heat” or “ore”.">Keine Treffer. Probiere „Wärme“ oder „Erz“.</p>
+<div id="filters" role="group"></div><div id="count" aria-live="polite"></div><div id="cards"></div><p id="empty" hidden data-en="No matches. Try “heat” or “ore”.">Keine Treffer. Probiere „Wärme“ oder „Erz“.</p>
 </section>
 <section class="wrap block" id="updates">
 <div class="kicker" data-en="02 / Development log">02 / Werkstattbericht</div>
@@ -34,14 +34,22 @@
 <article><strong>0.35.0</strong><div><h3 data-en="Steel and rolling mills">Stahl und Walzwerk</h3><p data-en="Our next step is shaping hot metal into steel products. How much buffer space will keep the mill running between batches?">Wir arbeiten an der Verarbeitung von heißem Metall zu Stahlprodukten. Wie groß muss der Puffer sein, damit das Walzwerk zwischen zwei Chargen weiterläuft?</p></div><small data-en="In development">In Arbeit</small></article>
 <p class="notice" data-en="There is no public download for these builds yet.">Für diese Entwicklungsstände gibt es noch keinen öffentlichen Download.</p>
 </section>
+<section id="bugs" class="wrap block">
+<div class="kicker" data-en="03 / Issue tracker">03 / Fehlerportal</div>
+<h2 data-en="Report a bug">Fehler melden</h2>
+<p data-en="Check existing reports first. Include the module, version and steps that reproduce the problem. Reports are public. Remove personal data and passwords from text and screenshots.">Sieh zuerst nach, ob der Fehler bereits gemeldet wurde. Nenne Modul, Version und die Schritte zum Nachstellen. Meldungen sind öffentlich. Entferne persönliche Daten und Passwörter aus Text und Bildern.</p>
+<div class="issueLinks"><a class="cta" id="report" href="https://github.com/IndustrialReality/Industrial-Reality/issues/new?template=bug-de.yml" data-en="Report in English ↗">Auf Deutsch melden ↗</a>
+<a class="plain" href="https://github.com/IndustrialReality/Industrial-Reality/issues?q=is%3Aissue%20is%3Aopen" data-en="Open issues ↗">Offene Fehler ↗</a>
+<a class="plain" href="https://github.com/IndustrialReality/Industrial-Reality/issues?q=is%3Aissue%20is%3Aclosed" data-en="Closed issues ↗">Geschlossene Meldungen ↗</a></div>
+<p class="notice" data-en="GitHub sign-in is required to submit a report. You can review it before posting.">Für die Meldung brauchst du ein GitHub-Konto. Vor dem Absenden kannst du alle Angaben prüfen.</p></section>
 <section id="community"><div class="wrap block">
-<div class="kicker">03 / Community</div>
+<div class="kicker">04 / Community</div>
 <h2 data-en="What would you build?">Was würdest du bauen?</h2>
 <p data-en="Share your factory layout or ask about a machine. You can read along without an account. Sign in to GitHub to join the conversation.">Zeig uns deinen Anlagenplan oder stell eine Frage zu einer Maschine. Mitlesen geht ohne Konto. Zum Mitreden meldest du dich bei GitHub an.</p>
-<a class="cta" href="https://github.com/IndustrialReality/Industrial-Reality/discussions"><span data-en="Join the discussion">Zu den Diskussionen</span> ↗</a>
+<div id="rooms"></div><a class="cta" href="https://github.com/IndustrialReality/Industrial-Reality/discussions"><span data-en="Join the discussion">Zu den Diskussionen</span> ↗</a>
 <a class="plain" href="https://github.com/IndustrialReality/Industrial-Reality" data-en="Project on GitHub ↗">Projekt auf GitHub ↗</a>
 </div></section>
 </main>
 <footer class="wrap">© Industrial Reality <span data-en="Independent project. Not affiliated with Mojang or Microsoft.">Unabhängiges Projekt. Keine Verbindung zu Mojang oder Microsoft.</span></footer>
-<dialog id="entry" aria-labelledby="title"><button id="close" aria-label="Schließen">×</button><div id="body"></div><button id="next"></button></dialog>
-<script src="wiki.js"></script></body></html>
+<dialog id="entry" aria-labelledby="title"><button id="close" aria-label="Schließen">×</button><div id="body"></div><div class="foot"><button id="next"></button><a id="articleBug"></a></div></dialog>
+<script src="modules.js"></script><script src="wiki.js"></script></body></html>

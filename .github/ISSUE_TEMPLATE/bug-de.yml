@@ -1,0 +1,106 @@
+name: "Deutsch · Fehler melden"
+description: "Fehler im Spiel, auf dem Server oder im Wiki melden."
+title: "[IR] "
+labels:
+  - "bug"
+  - "lang:de"
+body:
+  - type: "markdown"
+    attributes:
+      value: "**Öffentlicher Bericht.** Bitte suche zuerst nach vorhandenen Meldungen. Entferne persönliche Daten, Tokens, Serveradressen und lokale Benutzernamen. Keine Spielstände, vollständigen Logs oder privaten Quelltexte hochladen."
+  - type: "dropdown"
+    id: "module"
+    attributes:
+      label: "Betroffenes Modul"
+      options:
+        - "Unklar oder mehrere Module"
+        - "ir_achievements"
+        - "ir_administration"
+        - "ir_chunks"
+        - "ir_construction"
+        - "ir_core"
+        - "ir_diagnostics"
+        - "ir_earlywindow"
+        - "ir_fluids"
+        - "ir_guide"
+        - "ir_insight"
+        - "ir_inventory"
+        - "ir_logistics"
+        - "ir_loot"
+        - "ir_mechanics"
+        - "ir_metallurgy"
+        - "ir_mining"
+        - "ir_nature"
+        - "ir_processing"
+        - "ir_quests"
+        - "ir_recipes"
+        - "ir_research"
+        - "ir_resources"
+        - "ir_storage"
+        - "ir_structures"
+        - "ir_survival"
+        - "ir_teams"
+        - "ir_thermal"
+        - "ir_tools"
+        - "ir_visuals"
+        - "ir_worldgen"
+    validations:
+      required: true
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "IR-Version oder Build"
+      placeholder: "0.34.9"
+    validations:
+      required: true
+  - type: "dropdown"
+    id: "environment"
+    attributes:
+      label: "Spielumgebung"
+      options:
+        - "Einzelspieler"
+        - "Mehrspieler"
+        - "Server"
+        - "Spielstart"
+        - "Website oder Wiki"
+    validations:
+      required: true
+  - type: "input"
+    id: "platform"
+    attributes:
+      label: "Minecraft, NeoForge, Java und Betriebssystem"
+      placeholder: "1.21.1 · 21.1.172 · Java 21 · Windows"
+    validations:
+      required: false
+  - type: "textarea"
+    id: "steps"
+    attributes:
+      label: "Schritte zum Nachstellen"
+      placeholder: "1. …\n2. …\n3. …"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "expected"
+    attributes:
+      label: "Erwartetes Ergebnis"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "actual"
+    attributes:
+      label: "Beobachtetes Ergebnis"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Bereinigter Logauszug oder Screenshot"
+    validations:
+      required: false
+  - type: "checkboxes"
+    id: "privacy"
+    attributes:
+      label: "Datenschutz"
+      options:
+        - label: "Ich habe die Meldung auf private Daten geprüft."
+          required: true

@@ -1,0 +1,17 @@
+title: "[Werkschau / Showcase] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "Deutsch oder Englisch · German or English. Keine privaten Daten teilen. Do not share private information."
+  - type: "textarea"
+    id: "topic"
+    attributes:
+      label: "Was hast du gebaut? / What did you build?"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "details"
+    attributes:
+      label: "Welche Lösung macht deine Anlage besonders? / What makes your design stand out?"
+    validations:
+      required: false

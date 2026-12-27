@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Fragen & Hilfe / Questions & help"
+    url: "https://github.com/IndustrialReality/Industrial-Reality/discussions/categories/q-a"
+    about: "Spielhilfe und technische Fragen / Gameplay and technical questions"
+  - name: "Ideen / Ideas"
+    url: "https://github.com/IndustrialReality/Industrial-Reality/discussions/categories/ideas"
+    about: "Vorschläge teilen / Suggest an improvement"
